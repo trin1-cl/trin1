@@ -3,7 +3,7 @@ Landing page infantil en español para bebés, niñas y niños de 0 a 5 años. H
 
 ## Catálogo en trin1.cl
 
-El catálogo de `dist/` se publica en el proyecto Vercel `trisi-fit/trin1`. La portada temporal anterior se conserva en `coming-soon/` como archivo. El catálogo permite explorar productos y guardar favoritos; no recibe pedidos ni pagos y todavía no muestra precios.
+El catálogo de `dist/` se publica en el proyecto Vercel `trisi-fit/trin1`. La portada temporal anterior se conserva en `coming-soon/` como archivo. El catálogo permite explorar productos y guardar favoritos; no recibe pedidos ni pagos y muestra precios en pesos chilenos (CLP).
 
 Repositorio público: `https://github.com/trin1-cl/trin1`. La rama de producción es `main`. Vercel usa `dist/` como directorio raíz y publica automáticamente los cambios enviados a `main`.
 
@@ -17,13 +17,13 @@ La portada temporal archivada puede revisarse con `python3 -m http.server 5174 -
 
 Para verla: `python3 -m http.server 5173 --directory dist` y abrir http://localhost:5173.
 
-El catálogo incluye 28 productos y 41 fotografías proporcionadas por Trin1, organizados en seis categorías: Mordedores, Juguetes sensoriales, Alimentación, Baño, Cuidado y accesorios, y Estimulación visual. Las vistas del mismo producto se agrupan en una galería. Incluye búsqueda sin tildes, filtros, detalles, favoritos de productos guardados en el navegador y navegación móvil. No muestra precios ni procesa pedidos o pagos.
+El catálogo incluye 28 productos y 41 fotografías proporcionadas por Trin1, organizados en seis categorías: Mordedores, Juguetes sensoriales, Alimentación, Baño, Cuidado y accesorios, y Estimulación visual. Las vistas del mismo producto se agrupan en una galería. Incluye búsqueda sin tildes, filtros, detalles, favoritos de productos guardados en el navegador y navegación móvil. Muestra precios en pesos chilenos (CLP); no procesa pedidos o pagos.
 
 Los datos y descripciones están en `dist/catalog.js`; las fotos están en `dist/assets/products/`. Las edades solo se indican en las tarjetas cuya presentación las identifica. No se han añadido certificaciones, medidas, stock ni propiedades sanitarias sin confirmar.
 
 Comprobaciones del catálogo: `node --test tests/catalog.test.cjs`. Para las pruebas de interacción, servir la raíz del repositorio (`python3 -m http.server 5174`) y abrir `http://localhost:5174/tests/browser.html`; el resultado debe indicar PASS.
 
-Antes del lanzamiento comercial: confirmar las fichas con el proveedor, las variantes y existencias, los precios, el contacto y las políticas; conectar pedidos y pagos si se desea una tienda. El catálogo se publica desde `dist/`; la portada temporal de `coming-soon/` se conserva como archivo.
+Antes del lanzamiento comercial: confirmar las fichas con el proveedor, las variantes y existencias, el contacto y las políticas; conectar pedidos y pagos si se desea una tienda. El catálogo se publica desde `dist/`; la portada temporal de `coming-soon/` se conserva como archivo.
 
 ## WhatsApp
 

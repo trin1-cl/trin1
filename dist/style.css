@@ -72,3 +72,6 @@ dialog h2{line-height:1.2;margin-top:0}
 }
 
 .footer-top>div>a:not(.text-link){min-height:44px;display:flex;align-items:center}.footer-bottom>a{min-height:44px;display:flex;align-items:center}
+
+.product-price,dialog .product-price{display:block;font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 0 16px}
+.saved-price{display:block;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px}

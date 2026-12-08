@@ -31,6 +31,7 @@ function render() {
           <span>${categoryName(product.category)}</span>
           <h3>${escapeHtml(product.name)}</h3>
           <p>${escapeHtml(product.summary)}</p>
+          <strong class="product-price">${formatPrice(product.price)}</strong>
           <div class="card-link">Ver producto <span aria-hidden="true">↗</span></div>
         </div>
       </button>
@@ -96,7 +97,7 @@ function showSaved() {
   content.innerHTML = '<p class="eyebrow">TU PEQUEÑA SELECCIÓN</p><h2 id="dialog-title">Tus favoritos</h2><p>Guardados en este navegador para tu próxima visita.</p>' +
     (favorites.length ? favorites.map(id => {
       const product = products.find(item => item.id === id);
-      return `<div class="saved-item"><button class="saved-product" data-detail="${id}"><img src="${imageUrl(product.images[0])}" alt="" width="64" height="64"><span>${escapeHtml(product.name)}</span></button><button data-remove="${id}" aria-label="Quitar ${escapeHtml(product.name)} de favoritos">Quitar</button></div>`;
+      return `<div class="saved-item"><button class="saved-product" data-detail="${id}"><img src="${imageUrl(product.images[0])}" alt="" width="64" height="64"><span>${escapeHtml(product.name)}<strong class="saved-price">${formatPrice(product.price)}</strong></span></button><button data-remove="${id}" aria-label="Quitar ${escapeHtml(product.name)} de favoritos">Quitar</button></div>`;
     }).join('') : '<p>Aún no tienes favoritos. Guarda un producto con el corazón de su ficha.</p>');
   if (!dialog.open) dialog.showModal();
 }
@@ -112,6 +113,7 @@ function showProduct(id) {
     </div>
     <p class="eyebrow detail-category">${categoryName(product.category)}</p>
     <h2 id="dialog-title">${escapeHtml(product.name)}</h2>
+    <p class="product-price">${formatPrice(product.price)}</p>
     <p>${escapeHtml(product.description)}</p>
     <button class="button" data-save="${product.id}" aria-pressed="${favorites.includes(id)}">${favorites.includes(id) ? 'Quitar de favoritos' : 'Guardar en favoritos'}</button>`;
   if (!dialog.open) dialog.showModal();

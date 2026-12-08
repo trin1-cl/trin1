@@ -20,10 +20,13 @@ frame.addEventListener('load', async function run() {
   const errors = [];
   win.addEventListener('error', event => errors.push(event.message));
   win.localStorage.removeItem('trin1-product-favorites');
-  await check('28 productos y seis categorías, sin precios', () => {
+  await check('28 productos y seis categorías, con precios en CLP', () => {
    assert(count() === 28, 'Recuento inicial incorrecto');
    assert(doc.querySelectorAll('.filters button').length === 7, 'Faltan categorías');
-   assert(!/\$\s*\d/.test(doc.querySelector('#products').textContent), 'Se muestra un precio');
+   for (const product of win.eval('products')) {
+    const price = doc.querySelector(`[data-product="${product.id}"] .product-price`);
+    assert(price?.textContent === win.eval('formatPrice')(product.price), `Precio incorrecto: ${product.id}`);
+   }
   });
   await check('Cada filtro muestra sus productos y actualiza su estado', () => {
    const expected = {mordedores:8, juguetes:7, alimentacion:4, bano:3, cuidado:2, estimulacion:4};
@@ -41,6 +44,7 @@ frame.addEventListener('load', async function run() {
   await check('Detalle, galería y favoritos desde la ficha', async () => {
    click('[data-detail="cangrejo-recargable"]');
    assert(doc.querySelector('dialog').open, 'No abre el detalle');
+   assert(doc.querySelector('#dialog-content .product-price').textContent === '$14.000', 'Precio incorrecto en detalle');
    const initial = doc.querySelector('#detail-photo').src;
    click('[data-photo="1"]');
    assert(doc.querySelector('#detail-photo').src !== initial, 'No cambia la foto');
@@ -49,6 +53,7 @@ frame.addEventListener('load', async function run() {
    assert(JSON.parse(win.localStorage.getItem('trin1-product-favorites'))[0] === 'cangrejo-recargable', 'No persiste');
    await close(); click('#saved-toggle');
    assert(doc.querySelector('.saved-product').textContent.includes('Cangrejo'), 'Favorito ausente');
+   assert(doc.querySelector('.saved-price').textContent === '$14.000', 'Precio incorrecto en favoritos');
    click('.saved-product'); assert(doc.querySelector('#dialog-title').textContent === 'Cangrejo recargable', 'No abre favorito');
    await close(); click('#saved-toggle'); click('[data-remove]');
    assert(doc.querySelector('#saved-count').textContent === '0', 'No elimina favorito');

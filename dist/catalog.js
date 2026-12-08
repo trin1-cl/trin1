@@ -1,4 +1,4 @@
-// Fotografías y nombres proporcionados por Trin1. Sin precios ni stock publicados.
+// Fotografías y nombres proporcionados por Trin1. Precios en pesos chilenos (CLP); sin stock publicado.
 const categories = [
   {
     "id": "mordedores",
@@ -29,6 +29,7 @@ const categories = [
 const products = [
   {
     "id": "cangrejo-recargable",
+    "price": 14000,
     "name": "Cangrejo recargable",
     "category": "juguetes",
     "summary": "Un cangrejo de colores para acompañar sus ratos de juego.",
@@ -46,6 +47,7 @@ const products = [
   },
   {
     "id": "pelotas-sensoriales",
+    "price": 4600,
     "name": "Pelotas sensoriales",
     "category": "juguetes",
     "summary": "Formas, relieves y colores para explorar con las manos.",
@@ -63,6 +65,7 @@ const products = [
   },
   {
     "id": "pelota-sonajero",
+    "price": 7400,
     "name": "Pelota sonajero sensorial",
     "category": "juguetes",
     "summary": "Relieves de colores y un sonajero en el centro.",
@@ -76,6 +79,7 @@ const products = [
   },
   {
     "id": "spinners",
+    "price": 7000,
     "name": "Set de spinners con ventosa",
     "category": "juguetes",
     "summary": "Pequeños personajes con aspas para hacer girar.",
@@ -89,6 +93,7 @@ const products = [
   },
   {
     "id": "peluche-mordedor",
+    "price": 9000,
     "name": "Peluche con mordedor",
     "category": "mordedores",
     "summary": "Un compañero de tela con detalles para tocar y morder.",
@@ -102,6 +107,7 @@ const products = [
   },
   {
     "id": "mordedor-jirafa",
+    "price": 2600,
     "name": "Mordedor jirafa de silicona",
     "category": "mordedores",
     "summary": "Una jirafa con zonas de agarre y relieves.",
@@ -115,6 +121,7 @@ const products = [
   },
   {
     "id": "mordedor-control",
+    "price": 3000,
     "name": "Mordedor control remoto",
     "category": "mordedores",
     "summary": "La forma de un control, con botones en relieve.",
@@ -128,6 +135,7 @@ const products = [
   },
   {
     "id": "mordedor-platano",
+    "price": 2600,
     "name": "Mordedor plátano",
     "category": "mordedores",
     "summary": "Un plátano con asas laterales y punta texturizada.",
@@ -145,6 +153,7 @@ const products = [
   },
   {
     "id": "mordedor-choclo",
+    "price": 2000,
     "name": "Mordedor choclo de silicona",
     "category": "mordedores",
     "summary": "Relieves y asas laterales en un diseño de choclo.",
@@ -158,6 +167,7 @@ const products = [
   },
   {
     "id": "mordedor-pulsera",
+    "price": 1200,
     "name": "Mordedor pulsera",
     "category": "mordedores",
     "summary": "Una anilla de contorno ondulado para sujetar y explorar.",
@@ -175,6 +185,7 @@ const products = [
   },
   {
     "id": "mordedor-llaves",
+    "price": 2600,
     "name": "Mordedor de silicona con llaves",
     "category": "mordedores",
     "summary": "Una anilla con pequeñas llaves de colores.",
@@ -192,6 +203,7 @@ const products = [
   },
   {
     "id": "pelota-mordedor",
+    "price": 7400,
     "name": "Pelota mordedor sensorial",
     "category": "mordedores",
     "summary": "Asas, anillas y piezas de colores en una sola pelota.",
@@ -209,6 +221,7 @@ const products = [
   },
   {
     "id": "ventosa-calabaza",
+    "price": 13000,
     "name": "Juguete calabaza con ventosa",
     "category": "juguetes",
     "summary": "Una calabaza con tiras y piezas para manipular.",
@@ -226,6 +239,7 @@ const products = [
   },
   {
     "id": "sonajero-calcetin",
+    "price": 5100,
     "name": "Calcetines sonajero",
     "category": "juguetes",
     "summary": "Personajes de tela para acompañar el movimiento de los pies.",
@@ -243,6 +257,7 @@ const products = [
   },
   {
     "id": "sonajero-mano",
+    "price": 4000,
     "name": "Sonajero de mano",
     "category": "juguetes",
     "summary": "Un personaje de tela con cintas de colores.",
@@ -256,6 +271,7 @@ const products = [
   },
   {
     "id": "chupete-helado",
+    "price": 3000,
     "name": "Chupete molde para helado",
     "category": "alimentacion",
     "summary": "Un pequeño molde con asa para preparaciones heladas.",
@@ -273,6 +289,7 @@ const products = [
   },
   {
     "id": "set-cubiertos",
+    "price": 3400,
     "name": "Set de cubiertos infantiles",
     "category": "alimentacion",
     "summary": "Cuchara y tenedor con mangos de figuras.",
@@ -286,6 +303,7 @@ const products = [
   },
   {
     "id": "set-silicona",
+    "price": 14000,
     "name": "Set de alimentación de silicona",
     "category": "alimentacion",
     "summary": "Vajilla y accesorios para la hora de comer.",
@@ -307,6 +325,7 @@ const products = [
   },
   {
     "id": "tazon-ventosa",
+    "price": 3600,
     "name": "Tazón de silicona con ventosa",
     "category": "alimentacion",
     "summary": "Un tazón de borde elevado con base de ventosa.",
@@ -320,6 +339,7 @@ const products = [
   },
   {
     "id": "pulpo-bano",
+    "price": 7400,
     "name": "Pulpo para el baño",
     "category": "bano",
     "summary": "Un personaje de colores para los juegos con agua.",
@@ -337,6 +357,7 @@ const products = [
   },
   {
     "id": "tortuga-bano",
+    "price": 1500,
     "name": "Tortuga para el baño",
     "category": "bano",
     "summary": "Pequeñas tortugas de colores para jugar en el agua.",
@@ -350,6 +371,7 @@ const products = [
   },
   {
     "id": "tortuga-recargable",
+    "price": 13600,
     "name": "Tortuga recargable para el baño",
     "category": "bano",
     "summary": "Una tortuga de colores con accesorios para el agua.",
@@ -367,6 +389,7 @@ const products = [
   },
   {
     "id": "aspirador-nasal",
+    "price": 2000,
     "name": "Set aspirador nasal",
     "category": "cuidado",
     "summary": "Accesorios para la rutina de higiene nasal.",
@@ -380,6 +403,7 @@ const products = [
   },
   {
     "id": "pinza-manta",
+    "price": 1000,
     "name": "Pinza para manta",
     "category": "cuidado",
     "summary": "Un pequeño accesorio para sujetar mantas y telas.",
@@ -393,6 +417,7 @@ const products = [
   },
   {
     "id": "tarjetas-0-3",
+    "price": 2000,
     "name": "Tarjetas de estimulación · 0 a 3 meses",
     "category": "estimulacion",
     "summary": "Figuras de alto contraste en blanco y negro.",
@@ -406,6 +431,7 @@ const products = [
   },
   {
     "id": "tarjetas-3-6",
+    "price": 2000,
     "name": "Tarjetas de estimulación · 3 a 6 meses",
     "category": "estimulacion",
     "summary": "Contrastes en rojo, blanco y negro para observar juntos.",
@@ -419,6 +445,7 @@ const products = [
   },
   {
     "id": "tarjetas-6-12",
+    "price": 2000,
     "name": "Tarjetas de estimulación · 6 a 12 meses",
     "category": "estimulacion",
     "summary": "Animales, objetos y figuras en una colección a color.",
@@ -432,6 +459,7 @@ const products = [
   },
   {
     "id": "tarjetas-12-36",
+    "price": 2000,
     "name": "Tarjetas de estimulación · 12 a 36 meses",
     "category": "estimulacion",
     "summary": "Imágenes a color para señalar, nombrar y conversar.",
@@ -454,3 +482,5 @@ function getProducts(categoryId = 'todo', query = '') {
     return (categoryId === 'todo' || product.category === categoryId) && words.every(word => text.includes(word));
   });
 }
+
+const formatPrice = value => '$' + new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 }).format(value);
