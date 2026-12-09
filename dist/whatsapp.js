@@ -10,6 +10,10 @@ function whatsappUrl(number, message) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
+function productWhatsappUrl(product) {
+  return whatsappUrl(WHATSAPP_NUMBER, `¡Hola, Trin1! Quiero comprar ${product.name} (${formatPrice(product.price)} CLP). ¿Está disponible?`);
+}
+
 const whatsappButton = document.querySelector('#whatsapp-button');
 const whatsappHref = whatsappUrl(WHATSAPP_NUMBER, WHATSAPP_MESSAGE);
 if (whatsappHref) {

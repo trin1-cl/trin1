@@ -84,10 +84,6 @@ function toggleSave(id) {
     showSaved();
     const buttons = content.querySelectorAll('[data-remove]');
     (buttons[Math.min(index, buttons.length - 1)] || document.querySelector('.dialog-close')).focus();
-  } else if (dialog.open) {
-    const button = content.querySelector('[data-save]');
-    button.textContent = favorites.includes(id) ? 'Quitar de favoritos' : 'Guardar en favoritos';
-    button.setAttribute('aria-pressed', favorites.includes(id));
   }
   toast(persistent ? (favorites.includes(id) ? 'Producto guardado en tus favoritos' : 'Producto eliminado de tus favoritos') : 'Los favoritos se guardarán solo durante esta visita.');
 }
@@ -106,6 +102,7 @@ function showProduct(id) {
   const product = products.find(item => item.id === id);
   if (!product) return;
   dialogView = id;
+  const purchaseUrl = productWhatsappUrl(product);
   content.innerHTML = `
     <div class="product-gallery">
       <img id="detail-photo" src="${imageUrl(product.images[0])}" alt="${escapeHtml(product.images[0].alt)}" width="600" height="600">
@@ -115,7 +112,8 @@ function showProduct(id) {
     <h2 id="dialog-title">${escapeHtml(product.name)}</h2>
     <p class="product-price">${formatPrice(product.price)}</p>
     <p>${escapeHtml(product.description)}</p>
-    <button class="button" data-save="${product.id}" aria-pressed="${favorites.includes(id)}">${favorites.includes(id) ? 'Quitar de favoritos' : 'Guardar en favoritos'}</button>`;
+    <a class="button" data-buy="${product.id}" ${purchaseUrl ? `href="${escapeHtml(purchaseUrl)}"` : 'role="link" tabindex="0" aria-disabled="true" aria-describedby="purchase-status"'} target="_blank" rel="noopener noreferrer">Comprar por WhatsApp</a>
+    ${purchaseUrl ? '' : '<p id="purchase-status">Las compras por WhatsApp aún no están habilitadas.</p>'}`;
   if (!dialog.open) dialog.showModal();
   else document.querySelector('.dialog-close').focus();
   dialog.scrollTop = 0;

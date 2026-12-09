@@ -1,3 +1,21 @@
+# Ajuste de precios · 9 de diciembre de 2026
+
+Se revisaron los 48 precios del catálogo. Se ajustaron 41 al valor más cercano terminado en 990 y se conservaron los siete que ya tenían esa terminación. Ejemplos: $14.000 → $13.990, $4.600 → $4.990 y $1.200 → $990. Las tarjetas, fichas, favoritos y mensajes de WhatsApp utilizan el mismo precio del catálogo.
+
+# Actualización del catálogo · 8 de diciembre de 2026
+
+Se añadieron los 20 artículos solicitados con sus precios en CLP y 31 fotografías nuevas, manteniendo los 28 artículos anteriores: 48 productos y 72 fotografías en total. Todas las fichas incluyen resumen, descripción y fotografía; las galerías incluyen cada vista disponible (tres para el babero de silicona). Se corrigió la escritura de “Sombrilla coche”.
+
+Se revisaron las imágenes proporcionadas para asociarlas por nombre y contenido. Niubabyhouse se consultó como referencia del catálogo; se conservaron los precios indicados por Trin1 y se redactaron descripciones propias, sin añadir certificaciones o beneficios médicos no confirmados.
+
+`node --test tests/*.test.cjs`: cinco pruebas correctas, incluyendo los 48 precios, los archivos de las 72 fotos, categorías, búsquedas y enlaces de compra. `node --check` del catálogo y la aplicación, y `git diff --check`: correctos. La prueba de navegador terminó en PASS: ocho comprobaciones, incluyendo las descripciones y todas las vistas de los 48 productos, carga de las 72 imágenes, filtros, búsqueda, favoritos y ausencia de desbordamiento horizontal a 320, 390, 768, 1024 y 1440 px.
+
+La revisión general de diseño devolvió `GATE: FAIL 157 (round 1 of 3)`, con 24 advertencias. Conserva observaciones sobre la estructura de la portada existente y aplica reglas de landing page a la cuadrícula del catálogo (altura de sección, tarjetas repetidas y alineaciones). No se modificó el diseño general ni se ocultó contenido para superar el verificador. No se presenta el diseño como aprobado. El verificador limita a 40 los elementos visuales fotografiados; la prueba funcional carga por separado las 72 imágenes.
+
+Los apartados siguientes corresponden a verificaciones anteriores y se conservan como historial.
+
+---
+
 GATE: OFF (no build active). Última revisión: GATE: OPEN 115 (rounds used up). Publicación solicitada por el usuario con esas observaciones documentadas; las pruebas funcionales del catálogo pasaron.
 
 # Catálogo Trin1 · 28 de noviembre de 2026

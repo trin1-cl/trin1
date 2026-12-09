@@ -7,7 +7,7 @@ El catálogo de `dist/` se publica en el proyecto Vercel `trisi-fit/trin1`. La p
 
 Repositorio público: `https://github.com/trin1-cl/trin1`. La rama de producción es `main`. Vercel usa `dist/` como directorio raíz y publica automáticamente los cambios enviados a `main`.
 
-Para actualizar el catálogo, editar `dist/`, comprobar `node --test tests/catalog.test.cjs`, crear un commit y hacer push a `main`. No subir archivos `.env` ni `.vercel` a GitHub.
+Para actualizar el catálogo, editar `dist/`, comprobar `node --test tests/*.test.cjs`, crear un commit y hacer push a `main`. No subir archivos `.env` ni `.vercel` a GitHub.
 
 Para inspeccionar o publicar desde la CLI sin crear otra vinculación, usar el proyecto y equipo explícitos: `npx vercel project inspect trin1 --scope trisi-fit --non-interactive` y `npx vercel deploy --project trin1 --prod --scope trisi-fit`. Los dominios `trin1.cl` y `www.trin1.cl` pertenecen a este proyecto.
 
@@ -17,17 +17,19 @@ La portada temporal archivada puede revisarse con `python3 -m http.server 5174 -
 
 Para verla: `python3 -m http.server 5173 --directory dist` y abrir http://localhost:5173.
 
-El catálogo incluye 28 productos y 41 fotografías proporcionadas por Trin1, organizados en seis categorías: Mordedores, Juguetes sensoriales, Alimentación, Baño, Cuidado y accesorios, y Estimulación visual. Las vistas del mismo producto se agrupan en una galería. Incluye búsqueda sin tildes, filtros, detalles, favoritos de productos guardados en el navegador y navegación móvil. Muestra precios en pesos chilenos (CLP); no procesa pedidos o pagos.
+El catálogo incluye 48 productos y 72 fotografías proporcionadas por Trin1, organizados en seis categorías: Mordedores, Juguetes sensoriales, Alimentación, Baño, Cuidado y accesorios, y Estimulación visual. Las vistas del mismo producto se agrupan en una galería. Incluye búsqueda sin tildes, filtros, detalles, favoritos de productos guardados en el navegador y navegación móvil. Muestra precios en pesos chilenos (CLP); no procesa pedidos o pagos.
+
+Los 48 precios del catálogo terminan en 990; se ajustaron al valor más cercano con esa terminación.
 
 Los datos y descripciones están en `dist/catalog.js`; las fotos están en `dist/assets/products/`. Las edades solo se indican en las tarjetas cuya presentación las identifica. No se han añadido certificaciones, medidas, stock ni propiedades sanitarias sin confirmar.
 
-Comprobaciones del catálogo: `node --test tests/catalog.test.cjs`. Para las pruebas de interacción, servir la raíz del repositorio (`python3 -m http.server 5174`) y abrir `http://localhost:5174/tests/browser.html`; el resultado debe indicar PASS.
+Comprobaciones del catálogo: `node --test tests/*.test.cjs`. Para las pruebas de interacción, servir la raíz del repositorio (`python3 -m http.server 5174`) y abrir `http://localhost:5174/tests/browser.html`; el resultado debe indicar PASS.
 
 Antes del lanzamiento comercial: confirmar las fichas con el proveedor, las variantes y existencias, el contacto y las políticas; conectar pedidos y pagos si se desea una tienda. El catálogo se publica desde `dist/`; la portada temporal de `coming-soon/` se conserva como archivo.
 
 ## WhatsApp
 
-El botón flotante está montado. Completar `WHATSAPP_NUMBER` en `dist/whatsapp.js` con el código de país y número, sin `+` ni espacios (Chile: `56` seguido de los 9 dígitos). El mensaje inicial se edita en `WHATSAPP_MESSAGE`. Después, volver a publicar el sitio. Sin número configurado, el botón conserva su diseño pero no abre ningún chat; no muestra anuncios de “próximamente”.
+El botón flotante y el botón “Comprar por WhatsApp” de cada ficha están preparados. La compra abre un chat con el nombre y precio del producto en un mensaje prellenado; el cliente debe enviarlo en WhatsApp. Completar `WHATSAPP_NUMBER` en `dist/whatsapp.js` con el código de país y número, sin `+` ni espacios (Chile: `56` seguido de los 9 dígitos). El mensaje inicial se edita en `WHATSAPP_MESSAGE`. Después, volver a publicar el sitio. Sin número válido configurado, los enlaces no abren ningún chat y la ficha informa que las compras por WhatsApp aún no están habilitadas. Los corazones del catálogo siguen disponibles para guardar favoritos.
 
 El enlace Instagram del pie está configurado con `INSTAGRAM_URL` en el mismo archivo y abre el perfil oficial `https://www.instagram.com/trin1.cl/`.
 

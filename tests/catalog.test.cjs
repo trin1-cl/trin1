@@ -8,7 +8,7 @@ const catalog = vm.runInNewContext(`${readFileSync(path.join(root, 'dist/catalog
 
 test('Every product has a unique ID, a valid category and photos; all supplied photos are used once', () => {
   const { products, categories } = catalog;
-  assert.equal(products.length, 28);
+  assert.equal(products.length, 48);
   assert.equal(new Set(products.map(p => p.id)).size, products.length);
   const photos = [];
   for (const product of products) {
@@ -21,8 +21,8 @@ test('Every product has a unique ID, a valid category and photos; all supplied p
       photos.push(image.src);
     }
   }
-  assert.equal(photos.length, 41);
-  assert.equal(new Set(photos).size, 41);
+  assert.equal(photos.length, 72);
+  assert.equal(new Set(photos).size, 72);
   assert.deepEqual([...photos].sort(), readdirSync(path.join(root, 'dist/assets/products')).sort());
 });
 
@@ -42,9 +42,12 @@ test('Search handles accents, case, multiple words and category combinations', (
   assert.equal(getProducts('estimulacion', '12 a 36')[0].id, 'tarjetas-12-36');
 });
 
-test('All 28 prices match the approved CLP price list', () => {
-  const expected = {"peluche-mordedor": 9000, "mordedor-jirafa": 2600, "mordedor-control": 3000, "mordedor-platano": 2600, "mordedor-choclo": 2000, "mordedor-pulsera": 1200, "mordedor-llaves": 2600, "pelota-mordedor": 7400, "cangrejo-recargable": 14000, "pelotas-sensoriales": 4600, "pelota-sonajero": 7400, "spinners": 7000, "ventosa-calabaza": 13000, "sonajero-calcetin": 5100, "sonajero-mano": 4000, "chupete-helado": 3000, "set-cubiertos": 3400, "set-silicona": 14000, "tazon-ventosa": 3600, "pulpo-bano": 7400, "tortuga-bano": 1500, "tortuga-recargable": 13600, "aspirador-nasal": 2000, "pinza-manta": 1000, "tarjetas-0-3": 2000, "tarjetas-3-6": 2000, "tarjetas-6-12": 2000, "tarjetas-12-36": 2000};
+test('All 48 prices match the CLP price list and end in 990', () => {
+  const expected = {"peluche-mordedor": 8990, "mordedor-jirafa": 2990, "mordedor-control": 2990, "mordedor-platano": 2990, "mordedor-choclo": 1990, "mordedor-pulsera": 990, "mordedor-llaves": 2990, "pelota-mordedor": 6990, "cangrejo-recargable": 13990, "pelotas-sensoriales": 4990, "pelota-sonajero": 6990, "spinners": 6990, "ventosa-calabaza": 12990, "sonajero-calcetin": 4990, "sonajero-mano": 3990, "chupete-helado": 2990, "set-cubiertos": 2990, "set-silicona": 13990, "tazon-ventosa": 3990, "pulpo-bano": 6990, "tortuga-bano": 1990, "tortuga-recargable": 13990, "aspirador-nasal": 1990, "pinza-manta": 990, "tarjetas-0-3": 1990, "tarjetas-3-6": 1990, "tarjetas-6-12": 1990, "tarjetas-12-36": 1990};
+  Object.assign(expected, {"mordedor-mano-silicona": 3990, "mordedor-guantes": 1990, "mordedor-pinguino": 2990, "mordedor-conejo": 1990, "mordedor-juguete-sonajero": 990, "mordedor-silicona-sonajero": 2990, "mordedor-leon": 2990, "mordedor-mono": 2990, "libro-tela-bebe": 5990, "babero-silicona": 3990, "babero-manga-larga": 3990, "mordedor-bebe-pelota": 5990, "peluche-apego-conejo": 7990, "peluche-conejo-bebe": 4990, "sombrilla-coche": 6990, "colchoneta-estimulacion": 2990, "juguete-mordedor": 6990, "pelota-estimulacion-mordedor": 4990, "set-molde-helado": 4990, "cubo-estimulacion": 5990});
   assert.deepEqual(Object.fromEntries(catalog.products.map(product => [product.id, product.price])), expected);
+  assert(catalog.products.every(product => product.price % 1000 === 990));
+  assert.equal(catalog.formatPrice(13990), '$13.990');
   assert.equal(catalog.formatPrice(1000), '$1.000');
   assert.equal(catalog.formatPrice(14000), '$14.000');
 });
