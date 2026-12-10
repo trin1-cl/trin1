@@ -41,7 +41,7 @@ frame.addEventListener('load', async function run() {
    query('producto inexistente'); assert(count() === 0 && !doc.querySelector('#empty').hidden, 'Estado vacío incorrecto');
    click('#reset-catalog'); assert(count() === 48 && doc.querySelector('#search').value === '', 'Reset incorrecto');
   });
-  await check('Detalle, galería, compra preparada y favoritos', async () => {
+  await check('Detalle, galería, compra por WhatsApp y favoritos', async () => {
    click('[data-detail="cangrejo-recargable"]');
    assert(doc.querySelector('dialog').open, 'No abre el detalle');
    assert(doc.querySelector('#dialog-content .product-price').textContent === '$13.990', 'Precio incorrecto en detalle');
@@ -51,8 +51,11 @@ frame.addEventListener('load', async function run() {
    assert(doc.querySelector('[data-photo="1"]').getAttribute('aria-pressed') === 'true', 'Miniatura sin estado');
    const purchase = doc.querySelector('[data-buy]');
    assert(purchase.textContent === 'Comprar por WhatsApp', 'Falta botón de compra');
-   assert(purchase.getAttribute('aria-disabled') === 'true' && !purchase.hasAttribute('href'), 'Compra sin destinatario habilitada');
-   assert(doc.querySelector('#purchase-status'), 'Falta aviso de WhatsApp pendiente');
+   const purchaseUrl = new URL(purchase.href);
+   assert(purchaseUrl.origin === 'https://wa.me' && purchaseUrl.pathname === '/56982055187', 'Destinatario de compra incorrecto');
+   assert(purchaseUrl.searchParams.get('text') === '¡Hola, Trin1! Quiero comprar Cangrejo recargable ($13.990 CLP). ¿Está disponible?', 'Mensaje de compra incorrecto');
+   assert(!doc.querySelector('#purchase-status'), 'Sigue el aviso de WhatsApp pendiente');
+   assert(new URL(doc.querySelector('#whatsapp-button').href).pathname === '/56982055187', 'Destinatario de contacto incorrecto');
    assert(!doc.querySelector('#dialog-content [data-save]'), 'Favoritos sigue siendo la acción principal');
    await close();
    click('[data-save="cangrejo-recargable"]'); assert(doc.querySelector('#saved-count').textContent === '1', 'No guarda');

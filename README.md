@@ -29,7 +29,7 @@ Antes del lanzamiento comercial: confirmar las fichas con el proveedor, las vari
 
 ## WhatsApp
 
-El botón flotante y el botón “Comprar por WhatsApp” de cada ficha están preparados. La compra abre un chat con el nombre y precio del producto en un mensaje prellenado; el cliente debe enviarlo en WhatsApp. Completar `WHATSAPP_NUMBER` en `dist/whatsapp.js` con el código de país y número, sin `+` ni espacios (Chile: `56` seguido de los 9 dígitos). El mensaje inicial se edita en `WHATSAPP_MESSAGE`. Después, volver a publicar el sitio. Sin número válido configurado, los enlaces no abren ningún chat y la ficha informa que las compras por WhatsApp aún no están habilitadas. Los corazones del catálogo siguen disponibles para guardar favoritos.
+El botón flotante y el botón “Comprar por WhatsApp” de cada ficha usan el WhatsApp Business **+56 9 8205 5187**, configurado en `WHATSAPP_NUMBER` en `dist/whatsapp.js` como `56982055187`. La compra abre un chat con el nombre y precio del producto en un mensaje prellenado; el cliente debe enviarlo en WhatsApp. El mensaje inicial se edita en `WHATSAPP_MESSAGE`. Si cambia el número, usar código de país y número sin `+` ni espacios y volver a publicar el sitio. Sin número válido configurado, los enlaces no abren ningún chat y la ficha informa que las compras por WhatsApp aún no están habilitadas. Los corazones del catálogo siguen disponibles para guardar favoritos.
 
 El enlace Instagram del pie está configurado con `INSTAGRAM_URL` en el mismo archivo y abre el perfil oficial `https://www.instagram.com/trin1.cl/`.
 

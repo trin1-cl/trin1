@@ -1,6 +1,6 @@
-// Completar antes del lanzamiento: código de país y número, sin + ni espacios.
+// WhatsApp Business de Trin1: código de país y número, sin + ni espacios.
 // Para un celular chileno, usar 56 seguido de los 9 dígitos del celular.
-const WHATSAPP_NUMBER = '';
+const WHATSAPP_NUMBER = '56982055187';
 const WHATSAPP_MESSAGE = '¡Hola, Trin1! Me gustaría recibir más información sobre sus productos.';
 // Perfil oficial de Instagram de Trin1.
 const INSTAGRAM_URL = 'https://www.instagram.com/trin1.cl/';
